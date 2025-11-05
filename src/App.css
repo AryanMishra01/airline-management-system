@@ -1,0 +1,58 @@
+/* 🧭 MAIN NAVIGATION BAR */
+.nav {
+  background: #ffffff;                    /* White background */
+  border-bottom: 1px solid #e5e7eb;     /* Light gray bottom border */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* 📦 NAVIGATION CONTAINER - holds all nav items */
+.nav__container {
+  display: flex;                /* Put items in a row */
+  justify-content: space-evenly; /* Equal spacing between items */
+  align-items: center;          /* Center items vertically */
+  max-width: 1000px;           /* Don't get too wide on large screens */
+  margin: 0 auto;              /* Center the whole nav bar */
+  padding: 0;                  /* No extra padding */
+}
+
+/* 🔗 INDIVIDUAL NAVIGATION LINKS */
+.nav__item {
+  text-decoration: none;        /* Remove underline from links */
+  padding: 1rem 1.5rem;       /* Space around text (top/bottom, left/right) */
+  font-weight: 500;            /* Medium font thickness */
+  font-size: 0.95rem;          /* Slightly smaller than normal text */
+  color: #6b7280;              /* Gray text color */
+  border-bottom: 2px solid transparent; /* Hidden bottom border (for hover effect) */
+  transition: all 0.2s ease;   /* Smooth color/border changes */
+  white-space: nowrap;         /* Keep text on one line */
+}
+
+/* ✨ HOVER EFFECT - when user points at a link */
+.nav__item:hover {
+  color: #2563eb;              /* Change to blue */
+  border-bottom-color: #93c5fd; /* Show light blue bottom border */
+}
+
+/* 🎯 ACTIVE LINK - current page user is on */
+.nav__item.active,
+.nav__item[aria-current="page"] {
+  color: #2563eb;              /* Blue text */
+  border-bottom-color: #2563eb; /* Blue bottom border */
+  font-weight: 600;            /* Slightly bolder text */
+}
+
+/* 📱 MOBILE/TABLET RESPONSIVE - screens smaller than 768px */
+@media (max-width: 768px) {
+  .nav__container {
+    justify-content: center;    /* Center items instead of spacing evenly */
+    flex-wrap: nowrap;         /* Keep items in one row */
+    overflow-x: auto;          /* Allow horizontal scrolling if needed */
+    gap: 0.5rem;              /* Small space between items */
+  }
+  
+  .nav__item {
+    padding: 0.75rem 1rem;     /* Less padding on mobile */
+    font-size: 0.9rem;         /* Slightly smaller text */
+    flex: 0 0 auto;            /* Don't shrink, stay original size */
+  }
+}
